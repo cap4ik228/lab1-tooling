@@ -33,16 +33,17 @@ func TestIsStrongPassword(t *testing.T) {
 	tests := []struct {
 		name     string
 		password string
+		minLen   int
 		want     bool
 	}{
-		{"strong password", "secure123", true},
-		{"short password", "12345", false},
-		{"empty password", "", false},
+		{"strong password", "secure123", 8, true},
+		{"short password", "12345", 8, false},
+		{"exact boundary", "12345678", 8, true},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := IsStrongPassword(tt.password); got != tt.want {
+			if got := IsStrongPassword(tt.password, tt.minLen); got != tt.want {
 				t.Errorf("IsStrongPassword() = %v, want %v", got, tt.want)
 			}
 		})
