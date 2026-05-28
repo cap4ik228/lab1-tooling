@@ -1,0 +1,2 @@
+validation:
+  min_password_len: 8

@@ -17,7 +17,7 @@ func ValidateEmail(email string) (bool, error) {
 	return true, nil
 }
 
-// IsStrongPassword перевіряє, чи довжина пароля становить не менше 8 символів
-func IsStrongPassword(password string) bool {
-	return len(strings.TrimSpace(password)) >= 8
+// IsStrongPassword перевіряє, чи довжина пароля становить не менше заданого ліміту
+func IsStrongPassword(password string, minLen int) bool {
+	return len(strings.TrimSpace(password)) >= minLen
 }
